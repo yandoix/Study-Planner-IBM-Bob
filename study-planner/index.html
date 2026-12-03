@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="site-header">
+      <h1>📚 Study Planner</h1>
+      <p class="subtitle">Stay on top of your assignments</p>
+    </header>
+
+    <main class="container">
+
+      <!-- ── Filter Bar ──────────────────────────────────────
+           Lets the user narrow the task list by subject or
+           completion status without leaving the page.
+      ──────────────────────────────────────────────────────── -->
+      <section class="filter-bar">
+        <label for="filter-subject">Subject</label>
+        <!-- Options are populated dynamically by renderSubjectFilter() in app.js -->
+        <select id="filter-subject"></select>
+
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="done">Done</option>
+        </select>
+      </section>
+
+      <!-- ── Add-Task Form ───────────────────────────────────
+           Three inputs (name, subject, due date) plus a submit
+           button. app.js will handle the actual submission.
+      ──────────────────────────────────────────────────────── -->
+      <section class="add-task-form">
+        <h2>Add a Task</h2>
+        <form id="task-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-name">Task name</label>
+              <input
+                type="text"
+                id="task-name"
+                placeholder="e.g. Read Chapter 4"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="task-subject">Subject</label>
+              <input
+                type="text"
+                id="task-subject"
+                placeholder="e.g. Biology"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="task-due">Due date</label>
+              <input type="date" id="task-due" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">+ Add Task</button>
+        </form>
+      </section>
+
+      <!-- ── Task List ───────────────────────────────────────
+           Rendered dynamically by app.js.
+           Each task card has: a checkbox, task info, and a
+           delete button. The "done" class visually strikes
+           through completed tasks.
+      ──────────────────────────────────────────────────────── -->
+      <section class="task-list">
+        <h2>Your Tasks</h2>
+        <ul id="tasks"></ul>
+      </section>
+
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

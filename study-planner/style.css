@@ -1,0 +1,245 @@
+/* ── Design tokens ────────────────────────────────────────────
+   Central place for shared values. Update --color-accent to
+   re-theme the entire page in one edit.
+─────────────────────────────────────────────────────────────── */
+:root {
+  --color-accent: #3b82d4;
+}
+
+
+/* ── Reset & Base ─────────────────────────────────────────────
+   Remove browser default spacing and set a consistent base font.
+─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: #f3f4f6;
+  color: #1f2328;
+}
+
+
+/* ── Layout container ─────────────────────────────────────────
+   Centres the page content and caps it at 700px.
+─────────────────────────────────────────────────────────────── */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+
+/* ── Header ───────────────────────────────────────────────────
+   Full-width banner with accent background colour.
+─────────────────────────────────────────────────────────────── */
+.site-header {
+  background: var(--color-accent);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.site-header .subtitle {
+  margin-top: 0.25rem;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+
+/* ── Section card ─────────────────────────────────────────────
+   Shared white card style used by both the filter bar and the
+   add-task form.
+─────────────────────────────────────────────────────────────── */
+.filter-bar,
+.add-task-form,
+.task-list {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+
+/* ── Filter Bar ───────────────────────────────────────────────
+   Two dropdowns sitting side by side with their labels.
+─────────────────────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-bar label {
+  font-weight: 600;
+  color: #57606a;
+  font-size: 0.875rem;
+}
+
+.filter-bar select {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+
+/* ── Add-Task Form ────────────────────────────────────────────
+   Three inputs in a responsive row, stacking on small screens.
+─────────────────────────────────────────────────────────────── */
+.add-task-form h2,
+.task-list h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #57606a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #57606a;
+  margin-bottom: 0.3rem;
+}
+
+.form-group input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* Add button */
+.btn-add {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-add:hover {
+  background: #2563be;
+}
+
+
+/* ── Task List ────────────────────────────────────────────────
+   Each task is a flex row: checkbox | info block | delete btn.
+─────────────────────────────────────────────────────────────── */
+#tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f7f8fa;
+  transition: background 0.15s;
+}
+
+.task-card:hover {
+  background: #eef2f7;
+}
+
+/* Checkbox */
+.task-check {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+}
+
+/* Info block takes all remaining space */
+.task-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.task-meta {
+  font-size: 0.8rem;
+  color: #57606a;
+  margin-top: 0.1rem;
+}
+
+/* Completed state — strikes through the title and dims the card */
+.task-card.done {
+  opacity: 0.6;
+}
+
+.task-card.done .task-title {
+  text-decoration: line-through;
+  color: #57606a;
+}
+
+/* Delete button */
+.btn-delete {
+  background: none;
+  border: none;
+  color: #b0b8c4;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  color: #e53e3e;
+  background: #fff1f1;
+}
